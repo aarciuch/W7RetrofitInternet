@@ -3,6 +3,8 @@ package psm.lab.retrofitinternet.UDP
 import android.Manifest
 import android.app.Application
 import android.content.pm.PackageManager
+import android.util.Log
+import android.webkit.ConsoleMessage
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -65,17 +67,20 @@ class UdpVM(application: Application) : AndroidViewModel(application) {
         val buffer = ByteArray(1024)
         var packet = DatagramPacket(buffer, buffer.size)
         if (startListen) {
+            Log.i("RETROFIT", "LISTEN")
             try {
                 socket = DatagramSocket(port)
                 packet = DatagramPacket(buffer, buffer.size)
                 socket!!.receive(packet)
                 _receivedMessage.value = String(packet.data, Charsets.UTF_8)
+                Log.i("RETROFIT", _receivedMessage.value)
             } catch (e: Exception) {
                 e.printStackTrace()
             } finally {
                 socket?.close()
             }
         } else {
+            Log.i("RETROFIT", "NOT LISTEN !!!")
             socket?.close()
         }
     }
